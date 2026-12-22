@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Activity Logs - Movie Admin</title>
+
+    <link rel="stylesheet" href="./style/admin.css">
+    <script src="./js/admin-activities.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h2>🎬 Movie Admin</h2>
+
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <a href="admin.html">Dashboard</a>
+        <a href="admin.html#users">Registered Users</a>
+        <a href="admin-reviews.html">Review Moderation</a>
+        <a href="admin-activities.html" class="active">User Activity Logs</a>
+
+        <button id="logoutButton" class="logout-button">
+            Logout
+        </button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+
+            <div>
+                <h1>User Activity Logs</h1>
+                <p>Monitor the latest activities performed by users.</p>
+            </div>
+
+            <span class="admin-badge">ADMIN</span>
+
+        </header>
+
+        <section class="activity-section">
+
+            <div class="activity-header">
+
+                <div>
+                    <h2>All User Activities</h2>
+                    <p>View user activities recorded on your website.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="refreshActivitiesButton"
+                    class="refresh-button">
+                    Refresh Activities
+                </button>
+
+            </div>
+
+            <div class="activity-table-container">
+
+                <table class="activity-table">
+
+                    <thead>
+                        <tr>
+                            <th>Log ID</th>
+                            <th>User ID</th>
+                            <th>Email</th>
+                            <th>Activity</th>
+                            <th>Details</th>
+                            <th>Date &amp; Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activitiesTableBody">
+                        <tr>
+                            <td colspan="6">Loading activities...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

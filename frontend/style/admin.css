@@ -12,13 +12,18 @@ body {
     min-height: 100vh;
 }
 
+/* ===== Sidebar ===== */
+
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 235px;
+    width: 250px;
+    height: 100vh;
     padding: 28px 18px;
     background: #191c23;
     border-right: 1px solid #30333b;
+    overflow-y: auto;
+    z-index: 1000;
 }
 
 .sidebar h2 {
@@ -46,6 +51,7 @@ body {
     color: #e5e7eb;
     background: transparent;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .sidebar a:hover,
@@ -53,21 +59,28 @@ body {
     background: #292e39;
 }
 
+.sidebar a.active {
+    background: #293548;
+    color: #93c5fd;
+}
+
 .logout-button {
     margin-top: 25px;
     color: #fca5a5;
 }
 
+/* ===== Main Content ===== */
+
 .main-content {
-    margin-left: 268px;
-    width: calc(100% - 268px);
+    margin-left: 250px;
+    width: calc(100% - 250px);
     min-width: 0;
-    box-sizing: border-box;
     padding: 28px 32px;
 }
 
 .page-header,
-.panel-header {
+.panel-header,
+.activity-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -85,9 +98,11 @@ body {
 }
 
 .page-header p,
-.panel-header p {
+.panel-header p,
+.activity-header p {
     color: #a4aab6;
     font-size: 14px;
+    line-height: 1.5;
 }
 
 .admin-badge {
@@ -102,7 +117,10 @@ body {
 #statusMessage {
     color: #a4aab6;
     margin-bottom: 18px;
+    font-size: 14px;
 }
+
+/* ===== Dashboard Stats ===== */
 
 .stats-grid {
     display: grid;
@@ -112,7 +130,8 @@ body {
 }
 
 .stat-card,
-.panel {
+.panel,
+.activity-section {
     background: #191c23;
     border: 1px solid #30333b;
     border-radius: 12px;
@@ -128,13 +147,19 @@ body {
     font-size: 30px;
 }
 
+/* ===== Panels ===== */
+
 .panel-header {
     margin-bottom: 22px;
 }
 
-.panel-header h2 {
+.panel-header h2,
+.activity-header h2 {
     margin-bottom: 8px;
+    font-size: 23px;
 }
+
+/* ===== Search ===== */
 
 #userSearch {
     width: min(100%, 300px);
@@ -150,9 +175,16 @@ body {
     border-color: #93c5fd;
 }
 
-.table-wrapper {
+/* ===== Tables ===== */
+
+.table-wrapper,
+.activity-table-container,
+.reviews-table-wrapper {
     width: 100%;
+    max-width: 100%;
     overflow-x: auto;
+    border: 1px solid #30333b;
+    border-radius: 8px;
 }
 
 table {
@@ -178,6 +210,16 @@ td {
     color: #e5e7eb;
 }
 
+tbody tr:hover {
+    background: #22252d;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== Users Table ===== */
+
 .password-protected {
     color: #86efac;
 }
@@ -195,122 +237,23 @@ td {
     font-size: 13px;
 }
 
-@media (max-width: 900px) {
-    .sidebar {
-        position: static;
-        width: 100%;
-        padding: 18px;
-    }
-
-    .sidebar h2 {
-        margin-bottom: 16px;
-    }
-
-    .sidebar a,
-    .logout-button {
-        display: inline-block;
-        width: auto;
-        margin: 3px;
-    }
-
-    .logout-button {
-        margin-top: 0;
-    }
-
-    .main-content {
-        margin-left: 0;
-        padding: 20px;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Activity Logs table layout fix */
-
-/* ===== Main layout and sidebar alignment ===== */
-
-/* .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 268px;
-    height: 100vh;
-    box-sizing: border-box;
-    overflow-y: auto;
-    z-index: 1000;
-} */
-
-/* Main page content must start after sidebar */
-/* .main-content {
-    margin-left: 268px;
-    width: calc(100% - 268px);
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 28px 32px;
-} */
-
-/* ===== Activity logs section ===== */
+/* ===== Activity Logs ===== */
 
 .activity-section {
-
-  display: block;
     width: 100%;
     min-width: 0;
     margin: 30px 0;
-    padding: 26px;
-    box-sizing: border-box;
-    background: #191c23;
-    border: 1px solid #30343d;
-    border-radius: 15px;
-    color: #f5f6fa;}
+}
 
 .activity-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
     margin-bottom: 24px;
-}
-
-.activity-header h2 {
-    margin: 0 0 8px;
-    font-size: 26px;
-    line-height: 1.3;
-}
-
-.activity-header p {
-    margin: 10px;
-    /* color: #aebbd0;
-     */
-    /* color: #a4aab6;  */
-color: rebeccapurple;
-    line-height: 1.5;
-}
-
-/* Table scrolls inside its own container */
-.activity-table-container {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    box-sizing: border-box;
-    border: 1px solid #30343d;
-    border-radius: 8px;
 }
 
 .activity-table {
     width: 100%;
     min-width: 850px;
     border-collapse: collapse;
-    border-spacing: 0;
-    table-layout: auto;
-    background: #191c23;
-}
-
-.activity-table thead {
-    background: #22252d;
+    white-space: normal;
 }
 
 .activity-table th,
@@ -318,13 +261,11 @@ color: rebeccapurple;
     padding: 15px 16px;
     text-align: left;
     vertical-align: middle;
-    border-bottom: 1px solid #30343d;
 }
 
 .activity-table th {
     color: #b8c6da;
     font-size: 14px;
-    font-weight: 600;
     white-space: nowrap;
 }
 
@@ -334,35 +275,10 @@ color: rebeccapurple;
     overflow-wrap: anywhere;
 }
 
-.activity-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.activity-table tbody tr:hover {
-    background: #22252d;
-}
-
 .activity-footer {
-    margin: 18px 0 0;
-    color: #aebbd0;
+    margin-top: 18px;
+    color: #a4aab6;
     font-size: 13px;
-}
-
-/* Smaller screens */
-@media (max-width: 768px) {
-    .main-content {
-        margin-left: 268px;
-        width: calc(100% - 268px);
-        padding: 16px;
-    }
-
-    .activity-section {
-        padding: 16px;
-    }
-
-    .activity-header h2 {
-        font-size: 22px;
-    }
 }
 
 /* ===== Review Moderation ===== */
@@ -370,13 +286,6 @@ color: rebeccapurple;
 .reviews-section {
     margin-top: 28px;
     min-width: 0;
-}
-
-.reviews-table-wrapper,
-.reviews-section .table-wrapper {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
 }
 
 .reviews-table {
@@ -389,7 +298,6 @@ color: rebeccapurple;
 .reviews-table th,
 .reviews-table td {
     padding: 14px 12px;
-    border-bottom: 1px solid #30333b;
     text-align: left;
     vertical-align: top;
     font-size: 13px;
@@ -403,6 +311,29 @@ color: rebeccapurple;
 
 .reviews-table td {
     overflow-wrap: anywhere;
+}
+
+/* ===== Buttons ===== */
+
+.refresh-button {
+    padding: 10px 14px;
+    border: 1px solid #414653;
+    border-radius: 7px;
+    background: #292e39;
+    color: #f5f5f5;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.refresh-button:hover {
+    background: #374151;
+}
+
+.refresh-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .review-delete-button {
@@ -424,103 +355,104 @@ color: rebeccapurple;
     cursor: not-allowed;
 }
 
-#reviewsStatus {
-    margin-top: 14px;
-    font-size: 13px;
-    color: #a4aab6;
-}
-
-
-/* Dashboard refresh buttons */
-.refresh-button {
-    padding: 10px 14px;
-    border: 1px solid #414653;
-    border-radius: 7px;
-    background: #292e39;
-    color: #f5f5f5;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.refresh-button:hover {
-    background: #374151;
-}
-
-.refresh-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.edit-user-button,
-.delete-user-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-
-    padding: 8px 15px;
-    margin: 3px;
-
-    border: none;
-    border-radius: 7px;
-
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-/* ===== Admin User Action Buttons ===== */
+/* ===== User Action Buttons ===== */
 
 #usersTableBody .edit-user-button,
 #usersTableBody .delete-user-button {
-    display: inline-flex !important;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-width: 75px;
-    padding: 9px 14px !important;
-    margin: 4px !important;
-
-    border: none !important;
-    border-radius: 7px !important;
-
-    color: #ffffff !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-
+    padding: 9px 14px;
+    margin: 4px;
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: 0.2s ease;
 }
 
-/* Edit */
 #usersTableBody .edit-user-button {
-    background-color: #2563eb !important;
-    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    background: #2563eb;
 }
 
 #usersTableBody .edit-user-button:hover {
-    background-color: #1d4ed8 !important;
-    transform: translateY(-2px);
+    background: #1d4ed8;
 }
 
-/* Delete */
 #usersTableBody .delete-user-button {
-    background-color: #dc2626 !important;
-    box-shadow: 0 3px 8px rgba(220, 38, 38, 0.25);
+    background: #dc2626;
 }
 
 #usersTableBody .delete-user-button:hover {
-    background-color: #b91c1c !important;
-    transform: translateY(-2px);
+    background: #b91c1c;
 }
 
-/* Disabled */
 #usersTableBody button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    transform: none;
+}
+
+/* ===== Responsive Design ===== */
+
+@media (max-width: 900px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 16px;
+    }
+
+    .sidebar a,
+    .logout-button {
+        display: inline-block;
+        width: auto;
+        margin: 3px;
+    }
+
+    .logout-button {
+        margin-top: 5px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-content {
+        padding: 16px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .panel,
+    .activity-section {
+        padding: 16px;
+    }
+
+    .panel-header h2,
+    .activity-header h2 {
+        font-size: 20px;
+    }
+
+    .sidebar a,
+    .logout-button {
+        font-size: 12px;
+        padding: 10px;
+    }
 }
