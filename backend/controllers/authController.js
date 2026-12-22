@@ -23,20 +23,25 @@ async function logUserActivity(userId, email, activity, details) {
 }
 const registerUser = async (req, res, next) => {
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password, dateOfBirth } = req.body;
 
-        if (
-            typeof name !== "string" ||
-            typeof email !== "string" ||
-            typeof password !== "string" ||
-            !name.trim() ||
-            !email.trim() ||
-            password.length < 8
-        ) {
-            return res.status(400).json({
-                message: "Name, valid email and password of at least 8 characters are required"
-            });
-        }
+      if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof password !== "string" ||
+    typeof dateOfBirth !== "string" ||
+    !name.trim() ||
+    !email.trim() ||
+    !dateOfBirth ||
+    password.length < 8 ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth) ||
+    new Date(dateOfBirth).toISOString().slice(0, 10) !== dateOfBirth ||
+    dateOfBirth > new Date().toISOString().slice(0, 10)
+) {
+    return res.status(400).json({
+        message: "Please enter valid details and a valid date of birth"
+    });
+}
 
         const normalizedEmail = email.trim().toLowerCase();
 
@@ -53,7 +58,8 @@ const registerUser = async (req, res, next) => {
         const user = await createUser(
             name.trim(),
             normalizedEmail,
-            passwordHash
+            passwordHash,
+             dateOfBirth
         );
         await logUserActivity(
             user.id,
@@ -165,4 +171,73 @@ const getProfile = async (req, res) => {
 };
 
 
-module.exports = { registerUser ,loginUser, getProfile};
+const forgotPassword = async (req, res, next) => {
+    try {
+        const { email, dateOfBirth, newPassword } = req.body || {};
+
+        // Validate input
+        if (
+            typeof email !== "string" ||
+            typeof dateOfBirth !== "string" ||
+            typeof newPassword !== "string" ||
+            !email.trim() ||
+            !dateOfBirth ||
+            newPassword.length < 8 ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth) ||
+            new Date(dateOfBirth).toISOString().slice(0, 10) !== dateOfBirth ||
+            dateOfBirth > new Date().toISOString().slice(0, 10)
+        ) {
+            return res.status(400).json({
+                message: "Please enter valid details. Password must be at least 8 characters."
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+
+        // Check registered email and date of birth
+        const result = await pool.query(
+            `SELECT id, email
+             FROM users
+             WHERE email = $1
+             AND date_of_birth = $2::date`,
+            [normalizedEmail, dateOfBirth]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(400).json({
+                message: "Email or Date of Birth is incorrect."
+            });
+        }
+
+        const user = result.rows[0];
+
+        // Hash the new password
+        const passwordHash = await bcrypt.hash(newPassword, 12);
+
+        // Update password in existing users table
+        await pool.query(
+            `UPDATE users
+             SET password_hash = $1
+             WHERE id = $2`,
+            [passwordHash, user.id]
+        );
+
+        await logUserActivity(
+            user.id,
+            user.email,
+            "password_reset",
+            "Password updated using email and date of birth"
+        );
+
+        return res.status(200).json({
+            message: "Password updated successfully. Please login with your new password."
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+
+module.exports = { registerUser ,loginUser, getProfile,  forgotPassword};

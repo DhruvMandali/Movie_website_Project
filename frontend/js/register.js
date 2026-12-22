@@ -7,22 +7,27 @@ registerForm.addEventListener("submit", async (event) => {
 
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
+  const dateOfBirth = document.getElementById("dateOfBirth").value;
   const password = document.getElementById("password").value;
 
   message.textContent = "Registering...";
 
   try {
-    const response = await fetch("https://moviewebsiteproject-backend.vercel.app/api/auth/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        password
-      })
-    });
+    const response = await fetch(
+      "https://moviewebsiteproject-backend.vercel.app/api/auth/register",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          dateOfBirth,
+          password
+        })
+      }
+    );
 
     const data = await response.json();
 

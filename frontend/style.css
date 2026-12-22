@@ -340,6 +340,22 @@ body.light footer{
   background: #c62828;
 }
 
+
+
+.forgot-password {
+    text-align: right;
+    margin: 10px 0 15px;
+}
+
+.forgot-password a {
+    color: #4da6ff;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
 /* Mobile responsive */
 @media (max-width: 480px) {
   #favoritesContainer {
@@ -408,6 +424,20 @@ body.light footer{
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
+}
+
+.forgot-password {
+  text-align: right;
+  margin: 8px 0 15px;
+}
+
+.forgot-password a {
+  color: #4da6ff;
+  text-decoration: none;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
 }
 /* .edit-user-button,
 .delete-user-button {
